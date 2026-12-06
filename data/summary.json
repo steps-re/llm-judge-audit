@@ -1,0 +1,62 @@
+{
+  "note": "Every verdict is an LLM estimate. Counts are for one pipeline run in Nov 2026. Source paths are relative to the original working folder S7/ (RESULT.md, judge_calibration.md, fair_null.md, atlas.md, judge_rule.md, data/*.json).",
+  "pipeline": {
+    "theses_read": {"value": 127686, "source": "dissertation-scout TREASURE-MAP-2026-11.md line 9 (outside S7 folder)"},
+    "sentences_extracted_method_lost_to_baseline": {"value": 54761, "source": "judge_rule.md, Group set"},
+    "headline_groups_3plus_independent_theses": {"value": 881, "source": "RESULT.md key numbers; data/groups_v1.json"}
+  },
+  "preregistration": {
+    "rule_commit_time": {"value": "2026-11-28 23:02:24 -05:00", "source": "RESULT.md, commit f029a09"},
+    "first_judge_call": {"value": "2026-11-28 23:02:30 -05:00", "source": "judge_calibration.md; runs/controls_argon.log"},
+    "seconds_between": {"value": 6, "source": "derived from the two timestamps above"}
+  },
+  "controls": {
+    "positive_yes": {"value": "20/24 = 83.3%", "ci95_wilson": [0.641, 0.933], "source": "data/controls_score_argon_v1.json; RESULT.md"},
+    "method_wins_refused": {"value": "24/24", "source": "data/controls_score_argon_v1.json"},
+    "swapped_evidence_refused": {"value": "127/127", "source": "data/controls_score_argon_v1.json"},
+    "control_false_yes": {"value": "0 of 175", "source": "RESULT.md item 2"},
+    "gpt_5_5_positive": {"value": "18/24 = 75.0%", "ci95_wilson": [0.551, 0.880], "result": "failed 80% threshold", "source": "data/controls_score_gpt55.json; judge_calibration.md"},
+    "gpt_5_6_terra_positive": {"value": "12/24 = 50.0%", "ci95_wilson": [0.314, 0.686], "result": "failed 80% threshold", "source": "data/controls_score_terra.json; judge_calibration.md"}
+  },
+  "repeatability": {
+    "items_per_run": {"value": 3915, "source": "RESULT.md"},
+    "items_shared_between_runs": {"value": 2659, "share": 0.68, "source": "data/repair_stats.json"},
+    "shared_item_agreement": {"value": "2506/2659", "kappa": 0.829, "source": "data/repair_stats.json"},
+    "non_shared_group_kappa": {"value": 0.891, "groups": 534, "source": "data/repair_stats.json"},
+    "full_sample_group_kappa": {"value": 0.791, "source": "data/aggregate.json; judge_calibration.md"}
+  },
+  "hard_negatives": {
+    "candidates": {"value": 248, "source": "judge_calibration.md"},
+    "confirmed_by_two_readers": {"value": 73, "source": "data/repair_reader.json; RESULT.md"},
+    "v1_refused": {"value": "26/73 = 35.6%", "ci95_wilson": [0.256, 0.471], "source": "data/repair_reader.json"},
+    "v3_refused": {"value": "52/73 = 71.2%", "ci95_wilson": [0.600, 0.804], "source": "data/repair_reader.json"},
+    "reader_agreement": {"value": "267/306 strict yes", "kappa": 0.71, "source": "data/repair_reader.json"}
+  },
+  "false_yes": {
+    "both_readers_reject": {"value": "7/60 = 11.7%", "ci95_wilson": [0.058, 0.222], "source": "data/repair_reader.json"},
+    "reader_a_rejects": {"value": "9/60 = 15.0%", "ci95_wilson": [0.081, 0.261], "source": "data/repair_reader.json"}
+  },
+  "headline_after_audit": {
+    "upheld_run1": {"value": 628, "source": "data/aggregate.json"},
+    "upheld_run2": {"value": 633, "source": "data/aggregate.json"},
+    "upheld_both_runs_upper_bound": {"value": 593, "source": "data/aggregate.json; data/repair_stats.json"},
+    "all_yes_judge_upholds": {"value": 854, "source": "data/repair_stats.json"},
+    "established_method_only_both_runs": {"value": 459, "source": "data/aggregate.json"},
+    "survivors_at_11_7_pct_false_yes": {"value": 453, "interval_2_5_97_5": [434, 471], "source": "data/repair_stats.json flip_at_measured_rates"},
+    "survivors_at_15_0_pct_false_yes": {"value": 413, "interval_2_5_97_5": [391, 430], "source": "data/repair_stats.json flip_at_measured_rates"},
+    "survivors_at_ci_bounds_both_readers": {"value": [524, 328], "source": "data/repair_stats.json flip_at_measured_rates"},
+    "survivors_at_ci_bounds_reader_a": {"value": [496, 284], "source": "data/repair_stats.json flip_at_measured_rates"},
+    "reported_range": {"central": "about 410-455", "plausible": "about 330-525", "source": "RESULT.md item 1"},
+    "v3_prompt_upheld_both_samples": {"value": 556, "source": "data/repair_v3.json"}
+  },
+  "null": {
+    "ceiling_labels_with_3plus_theses": {"value": 897, "source": "data/repair_stats.json"},
+    "block_null_standard_rule": {"real": 881, "null_mean": 896.75, "null_sd": 0.48, "draws": 200, "source": "data/fair_null.json; fair_null.md"},
+    "planted_validation": {"real": 124, "null_mean": 112.0, "old_row_shuffle_mean": 265.2, "source": "fair_null.md validation table"},
+    "old_row_shuffle_on_real_data": {"real": 881, "null_mean": 2253.0, "source": "fair_null.md"},
+    "conservative_rule": {"real": 547, "null_mean": 481.0, "stratified_null_post_hoc": 589.2, "status": "open, stratified null not registered", "source": "fair_null.md"}
+  },
+  "exemplars": {
+    "groups_with_reader_checked_quote": {"value": 28, "of_top": 30, "published_after_link_check": 27, "source": "data/atlas_top30.json; RESULT.md"}
+  }
+}
