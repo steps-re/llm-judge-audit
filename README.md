@@ -1,6 +1,6 @@
 # Auditing an LLM-as-judge pipeline: the headline we almost shipped
 
-Mike German, Steps Ventures
+Mike German
 
 An LLM pipeline read about 128,000 PhD and master's theses and pulled out 54,761 sentences where a thesis's own method lost to a baseline. Grouping those sentences produced a clean headline: **881 baselines beat new methods in 3 or more independent theses.**
 
