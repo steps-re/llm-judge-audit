@@ -46,7 +46,7 @@
     "survivors_at_15_0_pct_false_yes": {"value": 413, "interval_2_5_97_5": [391, 430], "source": "data/repair_stats.json flip_at_measured_rates"},
     "survivors_at_ci_bounds_both_readers": {"value": [524, 328], "source": "data/repair_stats.json flip_at_measured_rates"},
     "survivors_at_ci_bounds_reader_a": {"value": [496, 284], "source": "data/repair_stats.json flip_at_measured_rates"},
-    "reported_range": {"central": "about 410-455", "plausible": "about 330-525", "source": "RESULT.md item 1"},
+    "reported_range": {"central": "about 410-455", "plausible": "284-525", "source": "README.md item 5; survivors_at_ci_bounds_reader_a and _both_readers"},
     "v3_prompt_upheld_both_samples": {"value": 556, "source": "data/repair_v3.json"}
   },
   "null": {
