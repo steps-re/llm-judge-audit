@@ -46,7 +46,7 @@ Then the part I want a reader to notice. On real data the block null returned 89
 
 - **Will claim:** the sentences say what the pipeline says they say, for roughly 410-455 groups, after correcting for a measured false-yes rate. The judge's controls were too easy, and the audit caught that.
 - **Won't claim:** that baselines usually win. Popular baselines appear in more theses, so they collect more "lost to" sentences whatever their true win rate. A count of losses with no count of wins can't separate the two. No test of excess over popularity is possible without win/loss denominators, and I say so rather than ship a p-value.
-- **Not measured:** false noes (real wins the judge refused). The correction only moves counts down. No person read the extracted sentences or checked any verdict. The readers are two model sessions, so there is no human validation and no cross-family replication of the group verdicts. The 24 positive controls were written by the person who wrote the prompt, and the judge was chosen from three on those same 24 items.
+- **Not measured:** false noes (real wins the judge refused). The correction only moves counts down. No person read the extracted sentences or checked any verdict. The readers are two model sessions, so there is no human validation and no cross-family replication of the group verdicts. The 24 positive controls were picked by the AI session that wrote the prompt, not by a person, and the judge was chosen from three on those same 24 items.
 
 ## What I'd do with denominators next
 
